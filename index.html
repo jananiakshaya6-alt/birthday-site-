@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Birthday 🎉</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial;
+      text-align: center;
+      color: white;
+      height: 100vh;
+      overflow: hidden;
+
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+      background-size: 400% 400%;
+      animation: bg 10s ease infinite;
+    }
+
+    @keyframes bg {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+
+    /* 🔐 LOGIN */
+    #login {
+      width: 300px;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 12px;
+      border: none;
+      margin: 10px;
+      width: 80%;
+    }
+
+    button {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: none;
+      background: #ff4e50;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* 🎉 MAIN */
+    #main {
+      display: none;
+      padding-top: 40px;
+    }
+
+    .glow {
+      font-size: 26px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px white; }
+      to { text-shadow: 0 0 25px pink; }
+    }
+
+    #countdown {
+      font-size: 20px;
+      margin-top: 15px;
+    }
+
+    /* 📸 IMAGE ALWAYS VISIBLE */
+    img {
+      width: 230px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 25px rgba(255, 100, 200, 0.6);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- 🔐 LOGIN -->
+<div id="login">
+  <h2>Enter Password 🔒</h2>
+  <input type="password" id="password" placeholder="Enter password">
+  <button onclick="checkPassword()">Enter</button>
+  <p id="error"></p>
+</div>
+
+<!-- 🎉 MAIN -->
+<div id="main">
+
+  <h1 class="glow">💖 Advance Happy Birthday dine ma 🐣🌎🎀 </h1>
+
+  <!-- 📸 IMAGE NOW ALWAYS VISIBLE -->
+  <img src="dinesh.jpg">
+
+  <h2 id="countdown"></h2>
+
+  <h1 id="birthdayText" class="glow" style="display:none;">
+    🎉 Happy Birthday dine ma 🐣🌎🎀 
+  </h1>
+
+</div>
+
+<script>
+function checkPassword() {
+  var pass = document.getElementById("password").value.trim();
+
+  if (pass === "dine6654") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  } else {
+    document.getElementById("error").innerText = "Wrong password ❌";
+  }
+}
+
+/* ⏳ COUNTDOWN */
+var target = new Date(2026, 3, 5, 0, 0, 0);
+
+setInterval(function () {
+  var now = new Date();
+  var diff = target - now;
+
+  if (diff <= 0) {
+    document.getElementById("countdown").style.display = "none";
+    document.getElementById("birthdayText").style.display = "block";
+    return;
+  }
+
+  var d = Math.floor(diff / (1000*60*60*24));
+  var h = Math.floor((diff/(1000*60*60))%24);
+  var m = Math.floor((diff/(1000*60))%60);
+  var s = Math.floor((diff/1000)%60);
+
+  document.getElementById("countdown").innerHTML =
+    "⏳ " + d + " Days " + h + " Hours " + m + " Min " + s + " Sec";
+}, 1000);
+</script>
+
+</body>
+</html>
